@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr-CA">
 
@@ -9,7 +10,6 @@
 </head>
 
 <body>
-
     <header class="entete-site">
         <h1>Bienvenue sur le site du Campus Hub</h1>
         <div class="card">
@@ -23,9 +23,9 @@
             <nav class="navbar">
                 <ul>
                     <li><a href="index.html" class="active">Accueil</a></li>
-                    <li><a href="activites.html">Activités</a></li>
+                    <li><a href="activites.php">Activités</a></li>
                     <li><a href="inscription.html">Inscription</a></li>
-                    <li><a href="gestion.html">Gestion</a></li>
+                    <li><a href="gestion.php">Gestion</a></li>
                 </ul>
             </nav> 
         </div>
@@ -126,3 +126,4 @@
 </body>
 
 </html>
+
