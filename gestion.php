@@ -16,7 +16,7 @@
             <img src="images/CampusHub.jpeg" alt="Logo de Campus Hub" width="40" height="40">
             
             <label for="recherche">Recherche</label>
-            <input type="text" id="recherche" placeholder="Rechercher...">
+            <input name=¨recherche¨ type="text" id="recherche" placeholder="Rechercher...">
         </div>
 
         <div>
@@ -61,26 +61,26 @@
                     <p class="erreur" id="err-categorie"></p>
 
                     <label for="date">Date</label>
-                    <input type="date" id="date">
+                    <input name=¨date¨ type="date" id="date">
                     <p class="erreur" id="err-date"></p>
 
                     <label for="heure">Heure</label>
-                    <input type="time" id="heure">
+                    <input name=¨heure¨ type="time" id="heure">
                     <p class="erreur" id="err-heure"></p>
 
                     <label for="lieu">Lieu</label>
-                    <input type="text" id="lieu">
+                    <input name=¨lieu¨ type="text" id="lieu">
                     <p class="erreur" id="err-lieu"></p>
 
                     <label for="places">Nombre de places</label>
-                    <input type="number" id="places" min="0">
+                    <input name=¨places¨ type="number" id="places" min="0">
                     <p class="erreur" id="err-places"></p>
 
                     <label for="image">Image (optionnel)</label>
-                    <input type="text" id="image" placeholder="images/photo.jpg">
+                    <input name=¨image¨ type="text" id="image" placeholder="images/photo.jpg">
 
                     <label for="resume">Courte description</label>
-                    <input type="text" id="resume">
+                    <input name=¨resume¨ type="text" id="resume">
                     <p class="erreur" id="err-resume"></p>
 
                     <label for="description">Description complète</label>
@@ -148,3 +148,4 @@
 </body>
 
 </html>
+

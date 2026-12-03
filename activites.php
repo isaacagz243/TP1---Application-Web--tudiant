@@ -16,7 +16,7 @@
             <img src="images/CampusHub.jpeg" alt="Logo de Campus Hub" width="40" height="40">
             
             <label for="recherche">Recherche</label>
-            <input type="text" id="recherche" placeholder="Rechercher...">
+            <input name=¨recherche¨ type="text" id="recherche" placeholder="Rechercher...">
         </div>
 
         <div>
