@@ -22,8 +22,8 @@
         <div>
             <nav class="navbar">
                 <ul>
-                    <li><a href="index.html" class="active">Accueil</a></li>
-                    <li><a href="activites.php">Activités</a></li>
+                    <li><a href="index.html" >Accueil</a></li>
+                    <li><a href="activites.php" class="active">Activités</a></li>
                     <li><a href="inscription.php">Inscription</a></li>
                     <li><a href="gestion.php">Gestion</a></li>
                 </ul>
