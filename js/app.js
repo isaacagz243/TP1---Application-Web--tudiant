@@ -22,66 +22,45 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Écoute de la soumission du formulaire
-    form.addEventListener('submit', function (event) {
+    form.addEventListener('submit', async function (event) {
         
         event.preventDefault();
 
-        const nom = document.getElementById('nom').value.trim();
-        const prenom = document.getElementById('prenom').value.trim();
         const courriel = document.getElementById('courriel').value.trim();
-        const programme = document.getElementById('programme').value;
-        const session = Number(document.getElementById('session').value);
-        const activiteSelect = document.getElementById('activite');
-        const activiteCode = activiteSelect.value;
-        const activiteNom = activiteSelect.options[activiteSelect.selectedIndex].text;
-        const commentaire = document.getElementById('commentaire').value.trim();
 
-        // Bouton radio sélectionné
-        const participationRadio = document.querySelector('input[name="participation"]:checked');
-        const participation = participationRadio ? participationRadio.value : '';
-
-        // Cases à cocher sélectionnées 
-        const preferences = [];
-        document.querySelectorAll('input[name="preferences"]:checked').forEach((checkbox) => {
-            preferences.push(checkbox.value);
-        });
-
-        // 2. Validation supplémentaire 
+        // 1. Validation supplémentaire
         if (!courriel.toLowerCase().endsWith('@uqtr.ca')) {
             afficherMessage('Veuillez utiliser une adresse courriel valide se terminant par @uqtr.ca.', true);
             document.getElementById('courriel').focus();
             return;
         }
 
-        // 3. Création de l'objet d'inscription
-        const nouvelleInscription = {
-            id: Date.now(), // Identifiant unique basé sur l'heure
-            nom,
-            prenom,
-            courriel,
-            programme: programme || 'Non précisé',
-            session,
-            activiteCode,
-            activiteNom,
-            participation,
-            preferences,
-            commentaire,
-            dateInscription: new Date().toLocaleDateString('fr-CA')
-        };
+        // 2. Envoi au serveur PHP, qui enregistre l'inscription dans la base de données
+        const bouton = form.querySelector('button[type="submit"]');
+        bouton.disabled = true;
+        try {
+            const reponse = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+            const resultat = await reponse.json();
 
-        // 4. Sauvegarde dans localStorage (pour réutilisation dans gestion.html)
-        const inscriptionsExistantes = JSON.parse(localStorage.getItem('campusHub_inscriptions')) || [];
-        inscriptionsExistantes.push(nouvelleInscription);
-        localStorage.setItem('campusHub_inscriptions', JSON.stringify(inscriptionsExistantes));
-
-        // 5. Confirmation visuelle et réinitialisation
-        afficherMessage(`Merci ${prenom} ! Ton inscription à « ${activiteNom} » a bien été enregistrée.`);
-        form.reset();
+            if (reponse.ok) {
+                // 3. Réinitialisation, puis confirmation (reset efface le message affiché)
+                form.reset();
+                afficherMessage(resultat.message);
+            } else {
+                afficherMessage(resultat.erreur, true);
+            }
+        } catch (erreur) {
+            afficherMessage("L'inscription n'a pas pu être envoyée. Vérifie que le site est ouvert avec un serveur PHP.", true);
+        } finally {
+            bouton.disabled = false;
+        }
+        msgZone.scrollIntoView({ block: 'center' });
     });
 
     // Effacer le message si l'utilisateur clique sur le bouton "Effacer"
     form.addEventListener('reset', () => {
         msgZone.classList.add('cache');
         msgZone.textContent = '';
+        msgZone.removeAttribute('style'); // enlève aussi la couleur, sinon un bandeau vide reste affiché
     });
 });

@@ -1,0 +1,2 @@
+# Interdit le téléchargement de la base de données depuis le navigateur (Apache)
+Require all denied

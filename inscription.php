@@ -43,7 +43,7 @@
             <h3>Inscription à une activité</h3>
             <p>Les champs avec une * sont obligatoires.</p>
 
-            <form action="#inscription" method="post">
+            <form action="php/inscrire.php" method="post">
 
                 <fieldset>
                     <legend>Tes informations</legend>
@@ -109,11 +109,11 @@
                     <p class="question">Tu veux recevoir :</p>
                     <div class="choix-groupe">
                         <span>
-                            <input type="checkbox" id="rappel" name="preferences" value="rappel">
+                            <input type="checkbox" id="rappel" name="preferences[]" value="rappel">
                             <label for="rappel" class="choix">Un rappel par courriel</label>
                         </span>
                         <span>
-                            <input type="checkbox" id="infolettre" name="preferences" value="infolettre">
+                            <input type="checkbox" id="infolettre" name="preferences[]" value="infolettre">
                             <label for="infolettre" class="choix">L'infolettre du Campus Hub</label>
                         </span>
                     </div>
@@ -161,8 +161,7 @@
         </div>
     </footer>
 
-    <script src="js/donnees.js"></script>
-    <script src="js/inscription.js"></script>
+    <script src="js/recherche.js"></script>
 </body>
 
 </html>

@@ -143,6 +143,7 @@
         </div>
     </footer>
 
+    <script src="js/recherche.js"></script>
     <script src="js/index.js"></script>
 
 </body>
