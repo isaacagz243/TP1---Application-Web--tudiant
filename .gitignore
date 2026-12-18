@@ -1,0 +1,2 @@
+# Base de données locale : contient les courriels des inscrits
+data/*.sqlite*
